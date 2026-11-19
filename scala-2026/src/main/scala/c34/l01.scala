@@ -120,4 +120,12 @@ object c56l0107 {
   }
 }
 
-
+object testtest {
+  def main(args: Array[String]): Unit = {
+    println(List(1,2,3).reduceRight((x,y)=>{
+      println(x,y)
+      x-y
+    }))
+    println(List(1,2,3).reduceLeft(_-_))
+  }
+}
