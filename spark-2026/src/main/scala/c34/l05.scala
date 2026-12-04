@@ -80,6 +80,63 @@ object 求所有学生生日年月日乘积的均值 extends BaseSparkSQL {
 
 object 求学生的年龄分布 extends BaseSparkSQL {
   def main(args: Array[String]): Unit = {
-    ss.sql("select t.y,count(*) from (select (2026-year(birthday)) as y from students) t group by t.y").show()
-  } // month day
+//    ss.sql(
+//      """select t.y,count(*) from
+//        |(select (2026-year(birthday)) as y from students) t
+//        | group by t.y""".stripMargin).show()
+//
+//    ss.sql(
+//      """select age,count(age) from
+//        |(select (2026-year(birthday)) as age from students)
+//        | group by age
+//        | """.stripMargin).show()
+
+
+//    ss.sql(
+//      """select (2026-year(birthday)), count(*) from students
+//        | group by (2026-year(birthday))
+//        | """.stripMargin).show()
+
+    ss.sql(
+      """select (2026-year(birthday)) as a, count(*) from students
+        | group by a
+        | """.stripMargin).show()
+  }
+}
+
+object 求河南省各地学生分布 extends BaseSparkSQL {
+  def main(args: Array[String]): Unit = {
+        ss.sql(
+          """select city,count(city) from
+            |(select substr(loc,4,3) as city from students
+            | where substr(loc,0,2)="河南")
+            | group by city
+            | """.stripMargin).show()
+  }
+}
+
+object 电话号码大小排序 extends BaseSparkSQL {
+  def main(args: Array[String]): Unit = {
+    ss.sql(
+      "select phone from students order by bigint(phone) desc").show()
+    ss.sql(
+      "select phone from students order by bigint(phone)*-1").show()
+  }
+}
+
+object 按住址的长度排序学生姓名和住址 extends BaseSparkSQL {
+  def main(args: Array[String]): Unit = {
+    ss.sql(
+      "select loc from students order by length(loc)").show()
+  }
+}
+
+
+object 架构1 extends BaseSparkSQL {
+  def main(args: Array[String]): Unit = {
+    df.printSchema()
+    ss.sql("select gender,avg(score) from students where score>60 group by gender")
+      .explain(true)
+
+  }
 }
