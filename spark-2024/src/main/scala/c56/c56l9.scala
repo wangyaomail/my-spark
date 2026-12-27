@@ -355,7 +355,7 @@ object 主题词挖掘 extends LoadHadoop{
   def main(args: Array[String]): Unit = {
     val features_label = ss.read.format("parquet")
       .load("output\\nlp_features")
-    features_label.show()
+    features_label.show()m
     // 对tok_arr向量化
     val model_vec = new CountVectorizer()
       .setInputCol("tok_arr")

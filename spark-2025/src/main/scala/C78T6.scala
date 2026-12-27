@@ -399,9 +399,10 @@ object 流合并 extends StuBaseClass{
 
 class BaseStruTest extends LoadHadoop {
     val ss = SparkSession.builder
-      .master("local[1]")
+      .master("local[2]")
+      .config("spark.sql.shuffle.partitions", "2")
       .getOrCreate()
-    // ss.sparkContext.setLogLevel("ERROR")
+    ss.sparkContext.setLogLevel("ERROR")
     val lines = ss.readStream
       .format("socket")
       .option("host", "localhost")
